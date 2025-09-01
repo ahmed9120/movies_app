@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/core/routes/app_routes.dart';
+import 'package:movies_app/core/routes/page_routes_name.dart';
+import 'package:movies_app/core/services/local_storage_services.dart';
+import 'package:movies_app/core/theme_manager/theme_manager.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocalStorageServices.init();
   runApp(const MyApp());
 }
 
@@ -11,7 +17,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(),
+      debugShowCheckedModeBanner: false,
+      initialRoute: PageRoutesName.initial,
+      onGenerateRoute: AppRoutes.onGenerateRoutes,
+      theme: ThemeManager.mainDarkTheme,
     );
   }
 }
